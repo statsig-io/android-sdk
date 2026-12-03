@@ -70,6 +70,28 @@ class StatsigTest {
     }
 
     @Test
+    fun testProjectGateExposurePolicy() {
+        val sentGates = mutableListOf<String>()
+        val api = TestUtil.mockNetwork(
+            featureGates = mapOf(
+                "quiet" to APIFeatureGate("quiet", true, skipExposure = true),
+                "normal" to APIFeatureGate("normal", true)
+            ),
+            onLog = { batch ->
+                for (event in batch.events.filter { it.eventName == GATE_EXPOSURE }) {
+                    sentGates.add(event.metadata!!["gate"].toString())
+                }
+            }
+        )
+        TestUtil.startStatsigAndWait(app, network = api)
+        client = Statsig.client
+        assertTrue(client.checkGate("quiet"))
+        assertTrue(client.checkGate("normal"))
+        client.shutdown()
+        assertEquals(listOf("normal"), sentGates)
+    }
+
+    @Test
     fun testInitialize() {
         val user = StatsigUser("123")
         val now = System.currentTimeMillis()

@@ -12,6 +12,8 @@ class FeatureGate(
     private val secondaryExposures: Array<Map<String, String>> = arrayOf(),
     private val idType: String? = null
 ) : BaseConfig(name, details) {
+    internal var skipExposure: Boolean = false
+
     internal constructor(
         gateName: String,
         apiFeatureGate: APIFeatureGate,
@@ -24,7 +26,9 @@ class FeatureGate(
         apiFeatureGate.groupName,
         apiFeatureGate.secondaryExposures ?: arrayOf(),
         apiFeatureGate.idType
-    )
+    ) {
+        skipExposure = apiFeatureGate.skipExposure
+    }
 
     internal constructor(
         gateName: String,
@@ -37,7 +41,9 @@ class FeatureGate(
         evaluation.ruleID,
         evaluation.groupName,
         evaluation.secondaryExposures.toTypedArray()
-    )
+    ) {
+        skipExposure = evaluation.skipExposure
+    }
 
     internal companion object {
         fun getError(name: String): FeatureGate = FeatureGate(
