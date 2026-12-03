@@ -12,7 +12,8 @@ internal data class PersistedFeatureGate(
     @SerializedName("r") val ruleID: String? = null,
     @SerializedName("gn") val groupName: String? = null,
     @SerializedName("s") val secondaryExposures: List<String>? = null,
-    @SerializedName("i") val idType: String? = null
+    @SerializedName("i") val idType: String? = null,
+    @SerializedName("skip_exposure") val skipExposure: Boolean? = null
 )
 
 internal data class PersistedDynamicConfig(
@@ -70,7 +71,8 @@ internal data class PersistedInitializeResponse(
                         ruleID = gate.ruleID ?: "default",
                         groupName = gate.groupName,
                         secondaryExposures = resolveExposures(gate.secondaryExposures),
-                        idType = gate.idType
+                        idType = gate.idType,
+                        skipExposure = gate.skipExposure == true
                     )
                 }
             }
@@ -204,7 +206,8 @@ internal object InitializeResponseFormatter {
                             secondaryExposures = gate.secondaryExposures.toExposureIDs(
                                 ::indexExposure
                             ),
-                            idType = gate.idType
+                            idType = gate.idType,
+                            skipExposure = gate.skipExposure.takeIf { it }
                         )
                     }
                 }

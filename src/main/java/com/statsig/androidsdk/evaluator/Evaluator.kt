@@ -22,6 +22,7 @@ internal class ConfigEvaluation(
     val isUnrecognized: Boolean = false,
     var configVersion: Int? = null
 ) {
+    var skipExposure: Boolean = false
     var undelegatedSecondaryExposures: ArrayList<Map<String, String>> = secondaryExposures
 }
 
@@ -45,7 +46,7 @@ internal class Evaluator(private val store: SpecStore) {
 
     internal fun evaluateGate(name: String, user: StatsigUser): ConfigEvaluation {
         val spec = store.getGate(name) ?: return ConfigEvaluation(isUnrecognized = true)
-        return evaluate(user, spec)
+        return evaluate(user, spec).also { it.skipExposure = spec.skipExposure }
     }
 
     internal fun evaluateConfig(name: String, user: StatsigUser): ConfigEvaluation {
