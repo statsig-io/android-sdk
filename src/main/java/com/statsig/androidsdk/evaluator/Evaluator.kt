@@ -199,7 +199,7 @@ internal class Evaluator(private val store: SpecStore) {
                     val secondaryExposures = arrayListOf<Map<String, String>>()
                     secondaryExposures.addAll(result.secondaryExposures)
 
-                    if (!name.startsWith("segment:")) {
+                    if (!result.skipExposure && !name.startsWith("segment:")) {
                         val newExposure = mapOf(
                             "gate" to name,
                             "gateValue" to result.booleanValue.toString(),
