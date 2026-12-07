@@ -678,12 +678,14 @@ internal class Store(
             )
         val overriddenValue = localOverrides.gates[gateName]
         if (overriddenValue != null) {
-            return FeatureGate(
+            val overriddenGate = FeatureGate(
                 gateName,
                 getEvalDetails(snapshot, false, EvalReason.LocalOverride),
                 overriddenValue,
                 "override"
-            ).also { it.skipExposure = gate?.skipExposure == true }
+            )
+            overriddenGate.skipExposure = gate?.skipExposure == true
+            return overriddenGate
         }
         val gateOrDefault = gate
             ?: return FeatureGate(gateName, getEvalDetails(snapshot, false), false)

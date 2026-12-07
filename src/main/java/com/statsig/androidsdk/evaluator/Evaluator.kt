@@ -46,7 +46,9 @@ internal class Evaluator(private val store: SpecStore) {
 
     internal fun evaluateGate(name: String, user: StatsigUser): ConfigEvaluation {
         val spec = store.getGate(name) ?: return ConfigEvaluation(isUnrecognized = true)
-        return evaluate(user, spec).also { it.skipExposure = spec.skipExposure }
+        val result = evaluate(user, spec)
+        result.skipExposure = spec.skipExposure
+        return result
     }
 
     internal fun evaluateConfig(name: String, user: StatsigUser): ConfigEvaluation {
