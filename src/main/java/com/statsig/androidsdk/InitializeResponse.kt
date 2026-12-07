@@ -40,7 +40,8 @@ internal data class APIFeatureGate(
     @SerializedName("group_name") val groupName: String? = null,
     @SerializedName("secondary_exposures") val secondaryExposures: Array<Map<String, String>>? =
         arrayOf(),
-    @SerializedName("id_type") val idType: String? = null
+    @SerializedName("id_type") val idType: String? = null,
+    @SerializedName("skip_exposure") val skipExposure: Boolean = false
 )
 
 internal data class APIDynamicConfig(

@@ -36,7 +36,8 @@ internal data class Spec(
     @SerializedName("explicitParameters") val explicitParameters: List<String>?,
     @SerializedName("hasSharedParams") val hasSharedParams: Boolean?,
     @SerializedName("targetAppIDs") val targetAppIDs: List<String>? = null,
-    @SerializedName("version") val version: Int? = null
+    @SerializedName("version") val version: Int? = null,
+    @SerializedName("skipExposure") val skipExposure: Boolean = false
 )
 
 internal data class SpecRule(
