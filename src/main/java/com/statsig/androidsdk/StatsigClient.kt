@@ -1514,6 +1514,7 @@ class StatsigClient : LifecycleEventListener {
     }
 
     private fun logExposure(name: String, gate: FeatureGate, isManual: Boolean = false) {
+        if (!isManual && gate.skipExposure) return
         logger.logExposure(name, gate, user, isManual)
     }
 

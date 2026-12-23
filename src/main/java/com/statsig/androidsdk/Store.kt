@@ -671,20 +671,22 @@ internal class Store(
 
     fun checkGate(gateName: String): FeatureGate {
         val snapshot = readState()
-        val overriddenValue = localOverrides.gates[gateName]
-        if (overriddenValue != null) {
-            return FeatureGate(
-                gateName,
-                getEvalDetails(snapshot, false, EvalReason.LocalOverride),
-                overriddenValue,
-                "override"
-            )
-        }
         val values = snapshot.values
         val gate = values.featureGates?.get(gateName)
             ?: values.featureGates?.get(
                 Hashing.getHashedString(gateName, values.hashUsed)
             )
+        val overriddenValue = localOverrides.gates[gateName]
+        if (overriddenValue != null) {
+            val overriddenGate = FeatureGate(
+                gateName,
+                getEvalDetails(snapshot, false, EvalReason.LocalOverride),
+                overriddenValue,
+                "override"
+            )
+            overriddenGate.skipExposure = gate?.skipExposure == true
+            return overriddenGate
+        }
         val gateOrDefault = gate
             ?: return FeatureGate(gateName, getEvalDetails(snapshot, false), false)
         return FeatureGate(gateName, gateOrDefault, getEvalDetails(snapshot, true))

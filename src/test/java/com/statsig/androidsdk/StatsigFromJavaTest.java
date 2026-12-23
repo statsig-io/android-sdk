@@ -242,7 +242,8 @@ public class StatsigFromJavaTest {
                 "default",
                 null,
                 new Map[] {},
-                null);
+                null,
+                false);
     }
 
     private APIDynamicConfig makeConfig(String name, Map<String, Object> values) {
