@@ -9,8 +9,9 @@ on:
 jobs:
   build:
     runs-on: blacksmith-2vcpu-ubuntu-2404
-    if: github.event_name == 'workflow_dispatch' || (github.event.pull_request.merged == true && startsWith(github.event.pull_request.head.ref, 'releases/') && startsWith(github.event.pull_request.title, '[release] '))
+    if: github.event.repository.private && (github.event_name == 'workflow_dispatch' || (github.event.pull_request.merged == true && startsWith(github.event.pull_request.head.ref, 'releases/') && startsWith(github.event.pull_request.title, '[release] ')))
     timeout-minutes: 15
+    environment: release
 
     steps:
       - name: Checkout Code
